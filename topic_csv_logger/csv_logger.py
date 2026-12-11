@@ -47,7 +47,7 @@ class CsvLogger(Node):
             self.get_logger().error(f'cannot open output file: {e}')
             return
         self.output = path
-        self.writer = csv.writer(self.file)
+        self.writer = csv.writer(self.file, lineterminator='\n')
 
         self.ok = True
         self.timer = self.create_timer(0.5, self.find_topic)
