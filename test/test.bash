@@ -73,5 +73,12 @@ record test_noslash std_msgs/msg/Int32 "{data: 7}" "$f"
 grep -q 'recording /test_noslash' "$out/noslash.csv.log" || ng "$LINENO"
 tail -1 "$f" | grep -q ',7$' || ng "$LINENO"
 
+### トピックが現れないときは警告を出す
+timeout 10 ros2 run topic_csv_logger csv_logger \
+    --ros-args -p topic:=/no_such_topic -p output:="$out/none.csv" \
+    > "$out/none.log" 2>&1
+cat "$out/none.log"
+grep -q 'waiting for /no_such_topic' "$out/none.log" || ng "$LINENO"
+
 [ "$res" = 0 ] && echo OK
 exit $res
