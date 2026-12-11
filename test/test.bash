@@ -67,5 +67,11 @@ timeout 10 ros2 run topic_csv_logger csv_logger \
     --ros-args -p topic:=/test_float -p output:=/tmp
 [ "$?" = 1 ] || ng "$LINENO"
 
+### 先頭に / のないトピック名
+f="$out/noslash.csv"
+record test_noslash std_msgs/msg/Int32 "{data: 7}" "$f"
+grep -q 'recording /test_noslash' "$out/noslash.csv.log" || ng "$LINENO"
+tail -1 "$f" | grep -q ',7$' || ng "$LINENO"
+
 [ "$res" = 0 ] && echo OK
 exit $res
