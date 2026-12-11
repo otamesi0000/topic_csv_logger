@@ -15,6 +15,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: ros2_ws/src/topic_csv_logger
+      - name: check dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install -i --from-path ros2_ws/src --rosdistro jazzy -y
       - name: build and test
         run: bash -xv ./ros2_ws/src/topic_csv_logger/test/test.bash $GITHUB_WORKSPACE
 
