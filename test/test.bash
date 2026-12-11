@@ -94,5 +94,12 @@ s=$?
 cat "$out/launch_noarg.log"
 [ "$s" != 0 ] && [ "$s" != 124 ] || ng "$LINENO"
 
+### launch で topic を指定しないと起動しない
+timeout 10 ros2 launch topic_csv_logger csv_logger.launch.py \
+    > "$out/launch_noarg.log" 2>&1
+s=$?
+cat "$out/launch_noarg.log"
+[ "$s" != 0 ] && [ "$s" != 124 ] || ng "$LINENO"
+
 [ "$res" = 0 ] && echo OK
 exit $res
