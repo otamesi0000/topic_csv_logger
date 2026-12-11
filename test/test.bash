@@ -80,5 +80,12 @@ timeout 10 ros2 run topic_csv_logger csv_logger \
 cat "$out/none.log"
 grep -q 'waiting for /no_such_topic' "$out/none.log" || ng "$LINENO"
 
+### 同じ名前のファイルがあると上書きする
+f="$out/overwrite.csv"
+echo "old data" > "$f"
+record /test_overwrite std_msgs/msg/Float64 "{data: 2.5}" "$f"
+grep -q 'old data' "$f" && ng "$LINENO"
+[ "$(head -1 "$f")" = "time,data" ] || ng "$LINENO"
+
 [ "$res" = 0 ] && echo OK
 exit $res
